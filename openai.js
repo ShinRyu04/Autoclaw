@@ -263,6 +263,7 @@ async function handleChatCompletions(req, res) {
   }
   const payloadError = validateChatPayload(body, config.MAX_MESSAGES);
   if (payloadError) {
+    log.warn(`payload rejected (${payloadError.statusCode}): ${payloadError.message} (model=${body.model}, msgs=${body.messages?.length || 0}, tools=${body.tools?.length || 0})`);
     record(payloadError.statusCode, { model: body.model, error: "payload_too_large" });
     return sendErrorOpenAI(res, payloadError.message, "invalid_request_error", payloadError.statusCode, "invalid_payload");
   }

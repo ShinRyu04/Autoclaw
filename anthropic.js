@@ -246,6 +246,7 @@ async function handleMessages(req, res) {
   const openAIBody = anthropicToOpenAI(body, modelId);
   const payloadError = validateChatPayload(openAIBody, config.MAX_MESSAGES);
   if (payloadError) {
+    log.warn(`payload rejected (${payloadError.statusCode}): ${payloadError.message} (model=${body.model}, msgs=${openAIBody.messages?.length || 0}, tools=${openAIBody.tools?.length || 0})`);
     record(payloadError.statusCode, { error: "payload_too_large" });
     return sendErrorAnthropic(res, payloadError.message, "invalid_request_error", payloadError.statusCode, "invalid_payload");
   }
